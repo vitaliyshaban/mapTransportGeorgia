@@ -77,6 +77,7 @@ const config = {
     ]
   },
   plugins: [
+    new webpack.EnvironmentPlugin({ MAPBOX_ACCESS_TOKEN: '' }),
     new HtmlWebPackPlugin({
       template: "./src/index.html",
       filename: "./index.html"
