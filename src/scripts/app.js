@@ -7,7 +7,11 @@ import mapboxgl from 'mapbox-gl';
 import * as turf from '@turf/turf'
 import axios from 'axios';
 
-mapboxgl.accessToken = 'pk.eyJ1IjoidnNoYWJhbiIsImEiOiJjbDB1eDNkaGMwMGJqM2NxcTE2OXFvYXVzIn0.sA9rt78R--R2uGJb1pA8Og';
+const mapboxAccessToken = process.env.MAPBOX_ACCESS_TOKEN;
+if (!mapboxAccessToken) {
+	throw new Error('MAPBOX_ACCESS_TOKEN must be set before building the map.');
+}
+mapboxgl.accessToken = mapboxAccessToken;
 const map = new mapboxgl.Map({
 	container: 'map', // container ID
 	style: 'mapbox://styles/mapbox/streets-v11', // style URL
